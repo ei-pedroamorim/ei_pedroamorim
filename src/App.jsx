@@ -99,7 +99,8 @@ const ORCID_ID = '0009-0005-4992-4778';
 const LATTES_URL = 'https://busca-cv-lattes.cnpq.br/curriculo/6737910420070264';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/pedro-amorim-449597242';
 const ORCID_WORKS_URL = `https://pub.orcid.org/v3.0/${ORCID_ID}/works`;
-const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+// Web3Forms access keys are designed to be used in client-side forms.
+const WEB3FORMS_ACCESS_KEY = '00a1670e-e8fc-4cb2-bf72-fbb21f1dcf65';
 const CATEGORIES = ['Todos', 'Artigos', 'Livros', 'Outros'];
 
 const getWorkValue = (value) => value?.value ?? '';
@@ -214,11 +215,6 @@ export default function App() {
       showToast('Por favor, preencha todos os campos antes de enviar.');
       return;
     }
-    if (!WEB3FORMS_ACCESS_KEY) {
-      showToast('Configure a chave do Web3Forms no arquivo .env.local.');
-      return;
-    }
-
     setFormSubmitting(true);
     setFormSubmitted(false);
     try {
